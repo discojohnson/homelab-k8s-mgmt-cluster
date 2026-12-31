@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argocd-self
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: ghcr.io/argoproj/argo-helm
+      chart: argo-cd
+      targetRevision: 10.21.2   # Replace with your currently installed chart version
+      helm:
+        releaseName: argocd
+        valueFiles:
+          - $values/values/argocd-values.yaml
+    - repoURL: https://github.com/discojohnson/homelab-k8s-mgmt-cluster.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://default.svc
+    namespace: argocd
+  syncPolicy:
+    # Leave 'automated' omitted if you want to see "OutOfSync" in the ArgoCD UI
+    # and click the "Sync" button manually after merging a PR!
+    syncOptions:
+      - ServerSideApply=true
