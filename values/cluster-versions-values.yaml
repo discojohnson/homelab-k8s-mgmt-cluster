@@ -1,9 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: argocd-cluster-versions
-  namespace: argocd
-data:
-  clusterName: "argocd"
-  talosVersion: "v1.15.0"
-  kubernetesVersion: "v1.38.0"
