@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mgmt-root-apps
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/discojohnson/homelab-k8s-mgmt-cluster.git
+    targetRevision: main
+    path: mgmt-cluster/apps
+  destination:
+    server: https://default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
