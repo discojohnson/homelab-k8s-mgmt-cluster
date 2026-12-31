@@ -26,7 +26,9 @@
   ],
   "packageRules": [
     {
-      "matchFilePatterns": ["/^values/cluster-versions/.+\\.yaml$/"],
+      "matchFileNames": [
+        "values/cluster-versions/**"
+      ],
       "automerge": true,
       "automergeType": "branch"
     }
