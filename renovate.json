@@ -3,5 +3,32 @@
   "extends": ["config:recommended"],
   "argocd": {
     "managerFilePatterns": ["/^apps/.+\\.yaml$/"]
-  }
+},
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^values/cluster-versions-values.yaml$/"],
+      "matchStrings": [
+        "talosVersion:\\s*\"(?<currentValue>v[0-9.]+)\""
+      ],
+      "depNameTemplate": "siderolabs/talos",
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^values/cluster-versions-values.yaml$/"],
+      "matchStrings": [
+        "kubernetesVersion:\\s*\"(?<currentValue>v[0-9.]+)\""
+      ],
+      "depNameTemplate": "kubernetes/kubernetes",
+      "datasourceTemplate": "github-releases"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchFilePatterns": ["/^values/cluster-versions.yaml$/"],
+      "automerge": true,
+      "automergeType": "branch"
+    }
+  ]
 }
