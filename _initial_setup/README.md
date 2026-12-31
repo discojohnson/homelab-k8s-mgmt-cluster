@@ -1,4 +1,4 @@
-1. Create the cluster. The cluster is inatlled withoud CNI and kube-proxy
+1. Create the cluster. The cluster is installed without a CNI provider nor kube-proxy
 
 ```bash
 omnictl cluster template sync -f cluster-template/whatever.yaml
