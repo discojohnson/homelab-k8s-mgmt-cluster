@@ -3,11 +3,11 @@
   "extends": ["config:recommended"],
   "argocd": {
     "managerFilePatterns": ["/^apps/.+\\.yaml$/"]
-},
+  },
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": ["/^values/cluster-versions-values.yaml$/"],
+      "managerFilePatterns": ["/^values/cluster-versions/.+\\.yaml$/"],
       "matchStrings": [
         "talosVersion:\\s*\"(?<currentValue>v[0-9.]+)\""
       ],
@@ -16,7 +16,7 @@
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["/^values/cluster-versions-values.yaml$/"],
+      "managerFilePatterns": ["/^values/cluster-versions/.+\\.yaml$/"],
       "matchStrings": [
         "kubernetesVersion:\\s*\"(?<currentValue>v[0-9.]+)\""
       ],
@@ -26,7 +26,7 @@
   ],
   "packageRules": [
     {
-      "matchFilePatterns": ["/^values/cluster-versions.yaml$/"],
+      "matchFilePatterns": ["/^values/cluster-versions/.+\\.yaml$/"],
       "automerge": true,
       "automergeType": "branch"
     }
