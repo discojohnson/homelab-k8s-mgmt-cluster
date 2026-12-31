@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: omni-cluster-versions
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/discojohnson/homelab-k8s-mgmt-cluster.git  # Replace with your full Git repo URL
+    targetRevision: main
+    path: values/cluster-versions-values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
