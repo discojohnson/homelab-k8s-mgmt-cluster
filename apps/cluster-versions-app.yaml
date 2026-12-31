@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/discojohnson/homelab-k8s-mgmt-cluster.git  # Replace with your full Git repo URL
     targetRevision: main
-    path: values/cluster-versions-values.yaml
+    path: values/cluster-versions/argocd-cluster.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
