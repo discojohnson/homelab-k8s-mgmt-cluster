@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/discojohnson/homelab-k8s-mgmt-cluster.git
     targetRevision: main
-    path: mgmt-cluster/apps
+    path: apps
   destination:
     server: https://default.svc
     namespace: argocd
