@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cert-manager
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: quay.io/jetstack/charts
+      chart: cert-manager
+      targetRevision: v1.22.0  # Replace with your currently installed cert-manager version
+      helm:
+        releaseName: cert-manager
+        valueFiles:
+          - $values/values/cert-manager-values.yaml
+    - repoURL: https://github.com/discojohnson/homelab-k8s-mgmt-cluster.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://default.svc
+    namespace: cert-manager
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
